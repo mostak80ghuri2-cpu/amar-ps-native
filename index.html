@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার পিএস - পার্সোনাল সেক্রেটারি ও রিমাইন্ডার</title>
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e429f;
+            --bg-color: #12050a;
+            --top-pink: linear-gradient(135deg, rgba(190, 24, 93, 0.94), rgba(236, 72, 153, 0.90));
+            --mid-pink: rgba(252, 231, 243, 0.95);
+            --bottom-pink: rgba(253, 242, 248, 0.96);
+            --input-gray: #e5e7eb;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --official: #2563eb;
+            --business: #d97706;
+            --personal: #059669;
+            --danger: #dc2626;
+        }
+
+        body {
+            font-family: 'SolaimanLipi', 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-color);
+            background-image: url('1258.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 10px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .app-container {
+            max-width: 550px;
+            margin: 0 auto;
+            min-height: calc(100vh - 20px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .briefing-card {
+            background: var(--top-pink);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            margin-bottom: 15px;
+        }
+
+        .briefing-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.28);
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            gap: 10px;
+        }
+
+        .date-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .eng-date {
+            font-size: 13px;
+            opacity: 0.98;
+            font-weight: bold;
+        }
+
+        .ban-date {
+            font-size: 12px;
+            opacity: 0.95;
+            color: #fce7f3;
+            font-weight: bold;
+        }
+
+        .top-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .sheet-3d-btn {
+            position: relative;
+            overflow: hidden;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: radial-gradient(circle at 30% 22%, #6b1d3d 0%, #360b1d 60%, #16030b 100%);
+            box-shadow:
+                0 4px 8px rgba(0, 0, 0, 0.5),
+                inset 0 2px 3px rgba(255, 255, 255, 0.42),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.75);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1;
+            flex-shrink: 0;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .sheet-3d-btn::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 15%;
+            right: 15%;
+            height: 42%;
+            border-radius: 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0));
+            pointer-events: none;
+        }
+
+        .sheet-3d-btn:hover {
+            transform: translateY(-1px) scale(1.04);
+        }
+
+        .sheet-3d-btn:active {
+            transform: translateY(1px) scale(0.96);
+        }
+
+        .live-clock {
+            position: relative;
+            overflow: hidden;
+            font-size: 12px;
+            background: linear-gradient(
+                180deg,
+                rgba(110, 18, 56, 0.78) 0%,
+                rgba(58, 8, 29, 0.88) 58%,
+                rgba(20, 2, 10, 0.94) 100%
+            );
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow:
+                0 4px 9px rgba(0, 0, 0, 0.48),
+                inset 0 1px 2px rgba(255, 255, 255, 0.4),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.7);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+            white-space: nowrap;
+        }
+
+        .live-clock::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 5%;
+            right: 5%;
+            height: 45%;
+            border-radius: 7px 7px 50% 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.02));
+            pointer-events: none;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .stat-badge {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                180deg,
+                rgba(131, 24, 67, 0.72) 0%,
+                rgba(76, 12, 38, 0.84) 55%,
+                rgba(24, 4, 13, 0.90) 100%
+            );
+            padding: 9px 8px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow:
+                0 5px 11px rgba(0, 0, 0, 0.48),
+                inset 0 1px 2px rgba(255, 255, 255, 0.38),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.65);
+            transition: transform 0.15s ease;
+        }
+
+        .stat-badge::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 6%;
+            right: 6%;
+            height: 45%;
+            border-radius: 9px 9px 50% 50%;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.22) 0%,
+                rgba(255, 255, 255, 0.03) 100%
+            );
+            pointer-events: none;
+        }
+
+        .stat-badge strong {
+            position: relative;
+            display: block;
+            font-size: 16px;
+            margin-top: 3px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .input-card {
+            background: var(--mid-pink);
+            backdrop-filter: blur(8px);
+            padding: 15px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 1px solid rgba(244, 114, 182, 0.45);
+            margin-bottom: 15px;
+        }
+
+        .input-card h3 {
+            margin: 0 0 12px 0;
+            font-size: 16px;
+            color: #9d174d;
+        }
+
+        .task-input-group {
+            margin-bottom: 10px;
+        }
+
+        input[type="text"], input[type="tel"], input[type="date"], input[type="time"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 13px;
+            box-sizing: border-box;
+            outline: none;
+            background: var(--input-gray);
+            color: var(--text-dark);
+        }
+
+        input:focus, select:focus {
+            border-color: #db2777;
+            background: #f3f4f6;
+        }
+
+        .datetime-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .datetime-row > * {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .contact-row {
+            margin-bottom: 10px;
+        }
+
+        .add-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #db2777, #ec4899);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(219, 39, 119, 0.3);
+        }
+
+        .add-btn:hover {
+            opacity: 0.95;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px 6px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            background: var(--bottom-pink);
+            color: var(--text-dark);
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: #db2777;
+            color: white;
+            border-color: #f472b6;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .task-item {
+            background: var(--bottom-pink);
+            backdrop-filter: blur(8px);
+            padding: 12px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+            border: 1px solid rgba(251, 207, 232, 0.9);
+            border-left: 5px solid #ec4899;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-item.cat-official { border-left-color: var(--official); }
+        .task-item.cat-business { border-left-color: var(--business); }
+        .task-item.cat-personal { border-left-color: var(--personal); }
+
+        .task-item.completed {
+            opacity: 0.72;
+            background: rgba(253, 242, 248, 0.85);
+        }
+
+        .task-item.completed .task-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .badge-official { background: var(--official); }
+        .badge-business { background: var(--business); }
+        .badge-personal { background: var(--personal); }
+
+        .task-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin: 2px 0 4px 0;
+        }
+
+        .task-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .task-contact {
+            font-size: 12px;
+            color: #9d174d;
+            font-weight: bold;
+            margin-top: 4px;
+            display: inline-block;
+            background: #fce7f3;
+            padding: 2px 8px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 7px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .done-btn { background: #d1fae5; color: #065f46; }
+        .del-btn { background: #fee2e2; color: #991b1b; }
+
+        .empty-state {
+            background: var(--bottom-pink);
+            backdrop-filter: blur(8px);
+            text-align: center;
+            padding: 24px 16px;
+            color: var(--text-muted);
+            border-radius: 12px;
+            border: 1px solid rgba(251, 207, 232, 0.9);
+            font-size: 14px;
+            font-weight: bold;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.22);
+        }
+
+        .alarm-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .alarm-box {
+            background: var(--bottom-pink);
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            border-top: 6px solid #db2777;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake {
+            from { transform: translateY(-2px); }
+            to { transform: translateY(2px); }
+        }
+
+        .alarm-box h3 {
+            margin: 0 0 10px 0;
+            color: #db2777;
+            font-size: 20px;
+        }
+
+        .alarm-box p {
+            font-size: 17px;
+            font-weight: bold;
+            margin: 10px 0 10px 0;
+            color: #111827;
+        }
+
+        .alarm-contact {
+            font-size: 15px;
+            color: #9d174d;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .alarm-close-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body onclick="unlockAudio()">
+
+<div class="app-container">
+    <div class="briefing-card">
+        <div class="briefing-top">
+            <div class="date-stack">
+                <span class="eng-date" id="todayDateText">তারিখ লোড হচ্ছে...</span>
+                <span class="ban-date" id="banglaDateText">বাংলা তারিখ লোড হচ্ছে...</span>
+            </div>
+            <div class="top-right-controls">
+                <a href="https://docs.google.com/spreadsheets/d/1upQS65nF9IDuKYprZdD86FdrtrrlZhPlV8oP2DqsK9M/edit?usp=sharing" target="_blank" class="sheet-3d-btn" id="syncStatus" title="গুগল শিট ওপেন করুন">সিট</a>
+                <div class="live-clock" id="liveClock">00:00:00</div>
+            </div>
+        </div>
+        <div class="stats-row">
+            <div class="stat-badge">আজকের কাজ<strong id="todayCount">০</strong></div>
+            <div class="stat-badge">মোট বাকি<strong id="pendingCount">০</strong></div>
+            <div class="stat-badge">সম্পন্ন হয়েছে<strong id="completedCount">০</strong></div>
+        </div>
+    </div>
+
+    <div class="input-card">
+        <h3>রিমাইন্ডার</h3>
+        <div class="task-input-group">
+            <input type="text" id="taskTitle" placeholder="কী কাজ করতে হবে লিখুন...">
+        </div>
+        
+        <div class="datetime-row">
+            <select id="taskCategory">
+                <option value="official">📁 অফিসিয়াল</option>
+                <option value="business">🏪 ব্যবসায়িক</option>
+                <option value="personal">👤 ব্যক্তিগত</option>
+            </select>
+            <input type="date" id="taskDate">
+            <input type="time" id="taskTime">
+        </div>
+
+        <div class="contact-row">
+            <input type="tel" id="taskContact" placeholder="Contact no.">
+        </div>
+
+        <button class="add-btn" id="saveBtn" onclick="addTask()">সেভ</button>
+    </div>
+
+    <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterTasks('all', this)">সব কাজ</button>
+        <button class="tab-btn" onclick="filterTasks('official', this)">অফিসিয়াল</button>
+        <button class="tab-btn" onclick="filterTasks('business', this)">ব্যবসায়িক</button>
+        <button class="tab-btn" onclick="filterTasks('personal', this)">ব্যক্তিগত</button>
+    </div>
+
+    <div class="task-list" id="taskList"></div>
+</div>
+
+<div class="alarm-modal" id="alarmModal">
+    <div class="alarm-box">
+        <h3>⏰ পিএস ফিমেল রিমাইন্ডার!</h3>
+        <p id="alarmTaskText">কাজের বিবরণ</p>
+        <span class="alarm-contact" id="alarmContactText"></span>
+        <button class="alarm-close-btn" onclick="dismissAlarm()">ঠিক আছে, দেখেছি (ভয়েস বন্ধ করুন)</button>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+        getDatabase,
+        ref,
+        set,
+        update,
+        remove,
+        onValue
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAuS3BYBoFYw_rlZqL4DsClff6umulORag",
+        authDomain: "amar-ps.firebaseapp.com",
+        databaseURL: "https://amar-ps-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "amar-ps",
+        storageBucket: "amar-ps.firebasestorage.app",
+        messagingSenderId: "961978657522",
+        appId: "1:961978657522:web:5166f41a100b90f2117e6b",
+        measurementId: "G-08M1B0NS9J"
+    };
+
+    const GOOGLE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1upQS65nF9IDuKYprZdD86FdrtrrlZhPlV8oP2DqsK9M/edit?usp=sharing';
+
+    let tasks = [];
+    let currentFilter = 'all';
+    let audioCtx = null;
+    let alarmInterval = null;
+    let selectedBanglaVoice = null;
+    let db = null;
+    let tasksRef = null;
+    let realtimeEnabled = false;
+
+    function toBanglaDigits(numStr) {
+        const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(numStr).replace(/\d/g, d => bnDigits[parseInt(d, 10)]);
+    }
+
+    function getBanglaDateString(dateObj) {
+        const bnMonths = [
+            'বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন',
+            'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'
+        ];
+        const monthDays = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30, 30];
+
+        const gYear = dateObj.getFullYear();
+        const isLeap = (gYear % 4 === 0 && gYear % 100 !== 0) || (gYear % 400 === 0);
+        if (isLeap) monthDays[10] = 31;
+
+        const currentMid = new Date(gYear, dateObj.getMonth(), dateObj.getDate());
+        const bYearStart = new Date(gYear, 3, 14);
+
+        let bYear;
+        let diffDays;
+
+        if (currentMid >= bYearStart) {
+            bYear = gYear - 593;
+            diffDays = Math.floor((currentMid - bYearStart) / (1000 * 60 * 60 * 24));
+        } else {
+            bYear = gYear - 594;
+            const prevYearStart = new Date(gYear - 1, 3, 14);
+            diffDays = Math.floor((currentMid - prevYearStart) / (1000 * 60 * 60 * 24));
+        }
+
+        let monthIndex = 0;
+        while (monthIndex < 11 && diffDays >= monthDays[monthIndex]) {
+            diffDays -= monthDays[monthIndex];
+            monthIndex++;
+        }
+
+        const bDay = diffDays + 1;
+        return `${toBanglaDigits(bDay)} ${bnMonths[monthIndex]}, ${toBanglaDigits(bYear)} বঙ্গাব্দ`;
+    }
+
+    function updateSyncStatus(msg) {
+        const el = document.getElementById('syncStatus');
+        if (el) {
+            el.title = msg;
+        }
+    }
+
+    function initRealtimeDatabase() {
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getDatabase(app);
+            tasksRef = ref(db, 'ps_tasks');
+            realtimeEnabled = true;
+            updateSyncStatus('রিয়েল-টাইম ডাটাবেইজ যুক্ত');
+
+            onValue(tasksRef, (snapshot) => {
+                const rawVal = snapshot.val();
+                if (rawVal) {
+                    const list = Object.values(rawVal);
+                    list.sort((a, b) => (b.id || 0) - (a.id || 0));
+                    tasks = list;
+                } else {
+                    tasks = [];
+                }
+                localStorage.setItem('ps_tasks', JSON.stringify(tasks));
+                renderTasks();
+            }, (error) => {
+                console.error('Realtime read error:', error);
+                updateSyncStatus('রিয়েল-টাইম সংযোগ ত্রুটি');
+                tasks = JSON.parse(localStorage.getItem('ps_tasks')) || [];
+                renderTasks();
+            });
+        } catch (err) {
+            console.error('Firebase init error:', err);
+            updateSyncStatus('লোকাল ব্যাকআপ');
+            tasks = JSON.parse(localStorage.getItem('ps_tasks')) || [];
+            renderTasks();
+        }
+    }
+
+    function loadBanglaVoice() {
+        if (!('speechSynthesis' in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || voices.length === 0) return;
+
+        // ১. প্রথমে বাংলা ভয়েস (bn-BD, bn-IN, bn, bangla, bengali) খুঁজবে
+        const banglaVoices = voices.filter(v => {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            return lang.startsWith('bn') || name.includes('bangla') || name.includes('bengali');
+        });
+
+        if (banglaVoices.length > 0) {
+            selectedBanglaVoice =
+                banglaVoices.find(v => (v.lang || '').toLowerCase() === 'bn-bd' && ((v.name || '').toLowerCase().includes('female') || (v.name || '').toLowerCase().includes('woman'))) ||
+                banglaVoices.find(v => (v.lang || '').toLowerCase() === 'bn-bd') ||
+                banglaVoices.find(v => (v.name || '').toLowerCase().includes('female') || (v.name || '').toLowerCase().includes('woman')) ||
+                banglaVoices[0];
+            return;
+        }
+
+        // ২. বাংলা ভয়েস না থাকলে অন্য যেকোনো ফিমেল ভয়েস (হিন্দি/মারাঠি/গুজরাটি নির্দিষ্ট নাম এড়িয়ে)
+        const nonIndicNames = ['heera', 'kavya', 'kalpana', 'aditi', 'lekha', 'nandita', 'rishi', 'prabhat', 'hemant'];
+        selectedBanglaVoice =
+            voices.find(v => {
+                const n = (v.name || '').toLowerCase();
+                const isIndicPreset = nonIndicNames.some(k => n.includes(k));
+                return !isIndicPreset && (n.includes('female') || n.includes('woman') || n.includes('zira') || n.includes('aria'));
+            }) || voices[0];
+    }
+
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = loadBanglaVoice;
+        loadBanglaVoice();
+    }
+
+    function unlockAudio() {
+        if (!audioCtx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        loadBanglaVoice();
+        
+        const syncEl = document.getElementById('syncStatus');
+        if (syncEl && GOOGLE_SHEET_URL) {
+            syncEl.href = GOOGLE_SHEET_URL;
+        }
+
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        
+        const dateInput = document.getElementById('taskDate');
+        if (dateInput) dateInput.value = `${yyyy}-${mm}-${dd}`;
+
+        updateClockAndBriefing();
+        setInterval(updateClockAndBriefing, 1000);
+        setInterval(checkReminders, 3000);
+        initRealtimeDatabase();
+    });
+
+    function updateClockAndBriefing() {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const bnFullDateStr = now.toLocaleDateString('bn-BD', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        const banDateStr = getBanglaDateString(now);
+        
+        const clockEl = document.getElementById('liveClock');
+        const engDateEl = document.getElementById('todayDateText');
+        const banDateEl = document.getElementById('banglaDateText');
+        if (clockEl) clockEl.innerText = timeStr;
+        if (engDateEl) engDateEl.innerText = bnFullDateStr;
+        if (banDateEl) banDateEl.innerText = banDateStr;
+    }
+
+    async function addTask() {
+        unlockAudio();
+        const titleEl = document.getElementById('taskTitle');
+        const categoryEl = document.getElementById('taskCategory');
+        const dateEl = document.getElementById('taskDate');
+        const timeEl = document.getElementById('taskTime');
+        const contactEl = document.getElementById('taskContact');
+
+        const title = titleEl ? titleEl.value.trim() : '';
+        const category = categoryEl ? categoryEl.value : 'personal';
+        const date = dateEl ? dateEl.value : '';
+        const time = timeEl ? timeEl.value : '';
+        const contact = contactEl ? contactEl.value.trim() : '';
+
+        if (!title) {
+            alert("দয়া করে কাজের বিবরণ লিখুন!");
+            return;
+        }
+
+        const newTask = {
+            id: Date.now(),
+            title: title,
+            category: category,
+            date: date || '',
+            time: time || '',
+            completed: false,
+            notified: false,
+            contact: contact
+        };
+
+        if (titleEl) titleEl.value = '';
+        if (timeEl) timeEl.value = '';
+        if (contactEl) contactEl.value = '';
+
+        if (realtimeEnabled && db) {
+            await set(ref(db, `ps_tasks/${newTask.id}`), newTask);
+        } else {
+            tasks.unshift(newTask);
+            localStorage.setItem('ps_tasks', JSON.stringify(tasks));
+            renderTasks();
+        }
+    }
+
+    async function toggleComplete(id) {
+        const target = tasks.find(t => t.id === id);
+        if (!target) return;
+        const nextCompleted = !target.completed;
+
+        if (realtimeEnabled && db) {
+            await update(ref(db, `ps_tasks/${id}`), { completed: nextCompleted });
+        } else {
+            tasks = tasks.map(t => t.id === id ? { ...t, completed: nextCompleted } : t);
+            localStorage.setItem('ps_tasks', JSON.stringify(tasks));
+            renderTasks();
+        }
+    }
+
+    async function deleteTask(id) {
+        if (confirm("আপনি কি নিশ্চিত এই কাজটি রিয়েল-টাইম ডাটাবেইজ ও তালিকা থেকে মুছতে চান?")) {
+            if (realtimeEnabled && db) {
+                await remove(ref(db, `ps_tasks/${id}`));
+            } else {
+                tasks = tasks.filter(t => t.id !== id);
+                localStorage.setItem('ps_tasks', JSON.stringify(tasks));
+                renderTasks();
+            }
+        }
+    }
+
+    function filterTasks(category, btn) {
+        currentFilter = category;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderTasks();
+    }
+
+    function renderTasks() {
+        const listEl = document.getElementById('taskList');
+        if (!listEl) return;
+        listEl.innerHTML = '';
+
+        const now = new Date();
+        const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        
+        const todayTasks = tasks.filter(t => t.date === todayStr && !t.completed);
+        const pendingTasks = tasks.filter(t => !t.completed);
+        const completedTasks = tasks.filter(t => t.completed);
+
+        document.getElementById('todayCount').innerText = todayTasks.length;
+        document.getElementById('pendingCount').innerText = pendingTasks.length;
+        document.getElementById('completedCount').innerText = completedTasks.length;
+
+        let filtered = currentFilter === 'all' ? [...tasks] : tasks.filter(t => t.category === currentFilter);
+        filtered.sort((a, b) => (a.completed === b.completed) ? 0 : a.completed ? 1 : -1);
+
+        if (filtered.length === 0) {
+            listEl.innerHTML = `<div class="empty-state">আপাতত কাজ নেই</div>`;
+            return;
+        }
+
+        const catLabels = {
+            'official': { text: 'অফিসিয়াল / দলিল', class: 'badge-official' },
+            'business': { text: 'ব্যবসায়িক', class: 'badge-business' },
+            'personal': { text: 'ব্যক্তিগত', class: 'badge-personal' }
+        };
+
+        filtered.forEach(task => {
+            const cat = catLabels[task.category] || catLabels['personal'];
+            const timeDisplay = task.time ? ` | সময়: ${formatTime12Hour(task.time)}` : '';
+            const dateDisplay = task.date ? `তারিখ: ${task.date} ` : '';
+            const contactHTML = task.contact ? `<div><a href="tel:${task.contact}" class="task-contact">📞 কল করুন: ${task.contact}</a></div>` : '';
+
+            listEl.innerHTML += `
+                <div class="task-item cat-${task.category} ${task.completed ? 'completed' : ''}">
+                    <div class="task-info">
+                        <span class="task-badge ${cat.class}">${cat.text}</span>
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-time">📅 ${dateDisplay}${timeDisplay}</div>
+                        ${contactHTML}
+                    </div>
+                    <div class="task-actions">
+                        <button class="action-btn done-btn" onclick="toggleComplete(${task.id})">${task.completed ? '↩️' : '✔️'}</button>
+                        <button class="action-btn del-btn" onclick="deleteTask(${task.id})">🗑️</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function formatTime12Hour(time24) {
+        if (!time24) return '';
+        let parts = time24.split(':');
+        if (parts.length < 2) return time24;
+        let hours = parseInt(parts[0]);
+        let minutes = parts[1];
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12;
+        return `${hours}:${minutes} ${ampm}`;
+    }
+
+    async function checkReminders() {
+        const now = new Date();
+        const currentDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        for (let task of tasks) {
+            if (!task.completed && !task.notified && task.date === currentDate && task.time === currentTime) {
+                task.notified = true;
+                if (realtimeEnabled && db) {
+                    await update(ref(db, `ps_tasks/${task.id}`), { notified: true });
+                } else {
+                    localStorage.setItem('ps_tasks', JSON.stringify(tasks));
+                    renderTasks();
+                }
+                triggerAlarm(task);
+            }
+        }
+    }
+
+    function triggerAlarm(task) {
+        document.getElementById('alarmTaskText').innerText = task.title;
+        const contactEl = document.getElementById('alarmContactText');
+        if (contactEl) {
+            contactEl.innerText = task.contact ? `📞 Contact No: ${task.contact}` : '';
+        }
+        document.getElementById('alarmModal').style.display = 'flex';
+        
+        playRingtonePattern();
+        speakTaskTitle(task.title);
+
+        if (alarmInterval) clearInterval(alarmInterval);
+        alarmInterval = setInterval(() => {
+            playRingtonePattern();
+            speakTaskTitle(task.title);
+        }, 6000);
+    }
+
+    function dismissAlarm() {
+        document.getElementById('alarmModal').style.display = 'none';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (alarmInterval) {
+            clearInterval(alarmInterval);
+            alarmInterval = null;
+        }
+    }
+
+    function speakTaskTitle(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            loadBanglaVoice();
+            
+            const utterance = new SpeechSynthesisUtterance("স্যার, আপনার নির্ধারিত কাজ রয়েছে: " + text);
+            utterance.lang = selectedBanglaVoice && selectedBanglaVoice.lang ? selectedBanglaVoice.lang : 'bn-BD';
+            utterance.rate = 0.95;
+            utterance.pitch = 1.2;
+            
+            if (selectedBanglaVoice) {
+                utterance.voice = selectedBanglaVoice;
+            }
+            
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+
+    function playRingtonePattern() {
+        try {
+            if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+            unlockAudio();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const notes = [880, 1046.5, 1318.5];
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + (idx * 0.2));
+                gain.gain.setValueAtTime(0.4, now + (idx * 0.2));
+                gain.gain.exponentialRampToValueAtTime(0.01, now + (idx * 0.2) + 0.18);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + (idx * 0.2));
+                osc.stop(now + (idx * 0.2) + 0.19);
+            });
+        } catch (e) {
+            console.log("Audio error:", e);
+        }
+    }
+
+    window.addTask = addTask;
+    window.toggleComplete = toggleComplete;
+    window.deleteTask = deleteTask;
+    window.filterTasks = filterTasks;
+    window.dismissAlarm = dismissAlarm;
+</script>
+
+</body>
+</html>
