@@ -40,6 +40,10 @@ class AlarmService : Service() {
     private val repeatRunnable = object : Runnable {
         override fun run() {
             if (isStopped) return
+            if (tts?.isSpeaking == true) {
+                handler.postDelayed(this, 2000L)
+                return
+            }
             playRingtoneBurst()
             handler.postDelayed({
                 if (!isStopped) speakText(currentSpokenText)
@@ -65,7 +69,12 @@ class AlarmService : Service() {
         val message = intent?.getStringExtra("message") ?: "আপনার একটি নির্ধারিত রিমাইন্ডার রয়েছে।"
 
         isStopped = false
-        currentSpokenText = "$title। $message"
+        val cleanSpeech = message
+            .replace("স্যার, আপনার নির্ধারিত কাজ রয়েছে:", "")
+            .replace(Regex("\\(কল:[^)]*\\)"), "")
+            .replace(Regex("[⏰📞📅✔️🗑️↩️]"), "")
+            .trim()
+        currentSpokenText = cleanSpeech.ifBlank { "রিমাইন্ডার।" }
 
         createAlarmChannel()
         val notification = buildAlarmNotification(id, title, message)
