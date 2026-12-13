@@ -3,15 +3,13 @@ package com.amarps.reminder
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlarmManager
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
 import android.provider.Settings
 import android.speech.tts.TextToSpeech
 import android.webkit.JavascriptInterface
@@ -37,7 +35,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        createNotificationChannel()
         requestRequiredPermissions()
         initTextToSpeech()
 
@@ -71,6 +68,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    @SuppressLint("BatteryLife")
     private fun requestRequiredPermissions() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
@@ -84,96 +82,54 @@ class MainActivity : ComponentActivity() {
             val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
             if (!alarmManager.canScheduleExactAlarms()) {
                 try {
-                    val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
+                    startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
                         data = Uri.parse("package:$packageName")
-                    }
-                    startActivity(intent)
+                    })
+                } catch (_: Exception) {
+                }
+            }
+        }
+
+        val prefs = getSharedPreferences("amar_ps_prefs", Context.MODE_PRIVATE)
+        if (!prefs.getBoolean("battery_prompted", false)) {
+            prefs.edit().putBoolean("battery_prompted", true).apply()
+            val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !pm.isIgnoringBatteryOptimizations(packageName)) {
+                try {
+                    startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                        data = Uri.parse("package:$packageName")
+                    })
                 } catch (_: Exception) {
                 }
             }
         }
     }
 
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                "amar_ps_channel",
-                "Amar PS Reminders",
-                NotificationManager.IMPORTANCE_HIGH
-            ).apply {
-                description = "Reminder alerts and voice announcements for Amar PS"
-                enableVibration(true)
-            }
-            val manager = getSystemService(NotificationManager::class.java)
-            manager.createNotificationChannel(channel)
-        }
-    }
-
     inner class AndroidBridge {
         @JavascriptInterface
         fun scheduleReminder(id: Int, title: String, message: String, triggerAtMillis: Long) {
-            val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            val intent = Intent(this@MainActivity, AlarmReceiver::class.java).apply {
-                putExtra("id", id)
-                putExtra("title", title)
-                putExtra("message", message)
-            }
-
-            val pendingIntent = PendingIntent.getBroadcast(
-                this@MainActivity,
-                id,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-
-            try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    if (alarmManager.canScheduleExactAlarms()) {
-                        alarmManager.setExactAndAllowWhileIdle(
-                            AlarmManager.RTC_WAKEUP,
-                            triggerAtMillis,
-                            pendingIntent
-                        )
-                    } else {
-                        alarmManager.setAndAllowWhileIdle(
-                            AlarmManager.RTC_WAKEUP,
-                            triggerAtMillis,
-                            pendingIntent
-                        )
-                    }
-                } else {
-                    alarmManager.setExactAndAllowWhileIdle(
-                        AlarmManager.RTC_WAKEUP,
-                        triggerAtMillis,
-                        pendingIntent
-                    )
-                }
-            } catch (_: Exception) {
-                alarmManager.setAndAllowWhileIdle(
-                    AlarmManager.RTC_WAKEUP,
-                    triggerAtMillis,
-                    pendingIntent
-                )
-            }
+            AlarmScheduler.schedule(this@MainActivity, id, title, message, triggerAtMillis)
         }
 
         @JavascriptInterface
         fun cancelReminder(id: Int) {
-            val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            val intent = Intent(this@MainActivity, AlarmReceiver::class.java)
-            val pendingIntent = PendingIntent.getBroadcast(
-                this@MainActivity,
-                id,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-            alarmManager.cancel(pendingIntent)
+            AlarmScheduler.cancel(this@MainActivity, id)
+        }
+
+        @JavascriptInterface
+        fun stopAlarm() {
+            val stopIntent = Intent(this@MainActivity, AlarmService::class.java).apply {
+                action = AlarmService.ACTION_DISMISS
+            }
+            startService(stopIntent)
         }
 
         @JavascriptInterface
         fun speak(text: String) {
-            if (ttsReady && text.isNotBlank()) {
-                tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "amar_ps_tts")
+            runOnUiThread {
+                if (ttsReady && text.isNotBlank()) {
+                    tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "amar_ps_tts")
+                }
             }
         }
     }
