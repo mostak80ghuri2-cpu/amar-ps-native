@@ -20,7 +20,6 @@
             --personal: #059669;
             --danger: #dc2626;
         }
-
         body {
             font-family: 'SolaimanLipi', 'Segoe UI', Arial, sans-serif;
             background-color: var(--bg-color);
@@ -34,7 +33,6 @@
             min-height: 100vh;
             box-sizing: border-box;
         }
-
         .app-container {
             max-width: 550px;
             margin: 0 auto;
@@ -42,7 +40,6 @@
             display: flex;
             flex-direction: column;
         }
-
         .briefing-card {
             background: var(--top-pink);
             backdrop-filter: blur(8px);
@@ -53,7 +50,6 @@
             border: 1px solid rgba(255, 255, 255, 0.28);
             margin-bottom: 15px;
         }
-
         .briefing-top {
             display: flex;
             justify-content: space-between;
@@ -63,33 +59,28 @@
             margin-bottom: 12px;
             gap: 10px;
         }
-
         .date-stack {
             display: flex;
             flex-direction: column;
             gap: 3px;
         }
-
         .eng-date {
             font-size: 13px;
             opacity: 0.98;
             font-weight: bold;
         }
-
         .ban-date {
             font-size: 12px;
             opacity: 0.95;
             color: #fce7f3;
             font-weight: bold;
         }
-
         .top-right-controls {
             display: flex;
             align-items: center;
             gap: 8px;
             margin-left: auto;
         }
-
         .sheet-3d-btn {
             position: relative;
             overflow: hidden;
@@ -115,7 +106,6 @@
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-
         .sheet-3d-btn::before {
             content: "";
             position: absolute;
@@ -127,15 +117,12 @@
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0));
             pointer-events: none;
         }
-
         .sheet-3d-btn:hover {
             transform: translateY(-1px) scale(1.04);
         }
-
         .sheet-3d-btn:active {
             transform: translateY(1px) scale(0.96);
         }
-
         .live-clock {
             position: relative;
             overflow: hidden;
@@ -157,7 +144,6 @@
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
             white-space: nowrap;
         }
-
         .live-clock::before {
             content: "";
             position: absolute;
@@ -169,13 +155,11 @@
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.02));
             pointer-events: none;
         }
-
         .stats-row {
             display: flex;
             gap: 10px;
             margin-top: 8px;
         }
-
         .stat-badge {
             flex: 1;
             position: relative;
@@ -197,7 +181,6 @@
                 inset 0 -3px 6px rgba(0, 0, 0, 0.65);
             transition: transform 0.15s ease;
         }
-
         .stat-badge::before {
             content: "";
             position: absolute;
@@ -213,7 +196,6 @@
             );
             pointer-events: none;
         }
-
         .stat-badge strong {
             position: relative;
             display: block;
@@ -221,7 +203,6 @@
             margin-top: 3px;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
         }
-
         .input-card {
             background: var(--mid-pink);
             backdrop-filter: blur(8px);
@@ -231,17 +212,14 @@
             border: 1px solid rgba(244, 114, 182, 0.45);
             margin-bottom: 15px;
         }
-
         .input-card h3 {
             margin: 0 0 12px 0;
             font-size: 16px;
             color: #9d174d;
         }
-
         .task-input-group {
             margin-bottom: 10px;
         }
-
         input[type="text"], input[type="tel"], input[type="date"], input[type="time"], select {
             width: 100%;
             padding: 10px;
@@ -253,27 +231,22 @@
             background: var(--input-gray);
             color: var(--text-dark);
         }
-
         input:focus, select:focus {
             border-color: #db2777;
             background: #f3f4f6;
         }
-
         .datetime-row {
             display: flex;
             gap: 8px;
             margin-bottom: 10px;
         }
-
         .datetime-row > * {
             flex: 1;
             min-width: 0;
         }
-
         .contact-row {
             margin-bottom: 10px;
         }
-
         .add-btn {
             width: 100%;
             background: linear-gradient(135deg, #db2777, #ec4899);
@@ -286,18 +259,15 @@
             cursor: pointer;
             box-shadow: 0 3px 10px rgba(219, 39, 119, 0.3);
         }
-
         .add-btn:hover {
             opacity: 0.95;
         }
-
         .filter-tabs {
             display: flex;
             gap: 6px;
             margin-bottom: 12px;
             overflow-x: auto;
         }
-
         .tab-btn {
             flex: 1;
             padding: 8px 6px;
@@ -310,20 +280,17 @@
             cursor: pointer;
             white-space: nowrap;
         }
-
         .tab-btn.active {
             background: #db2777;
             color: white;
             border-color: #f472b6;
         }
-
         .task-list {
             display: flex;
             flex-direction: column;
             gap: 10px;
             flex: 1;
         }
-
         .task-item {
             background: var(--bottom-pink);
             backdrop-filter: blur(8px);
@@ -337,25 +304,20 @@
             align-items: center;
             gap: 10px;
         }
-
         .task-item.cat-official { border-left-color: var(--official); }
         .task-item.cat-business { border-left-color: var(--business); }
         .task-item.cat-personal { border-left-color: var(--personal); }
-
         .task-item.completed {
             opacity: 0.72;
             background: rgba(253, 242, 248, 0.85);
         }
-
         .task-item.completed .task-title {
             text-decoration: line-through;
             color: var(--text-muted);
         }
-
         .task-info {
             flex: 1;
         }
-
         .task-badge {
             display: inline-block;
             font-size: 11px;
@@ -365,22 +327,18 @@
             font-weight: bold;
             margin-bottom: 4px;
         }
-
         .badge-official { background: var(--official); }
         .badge-business { background: var(--business); }
         .badge-personal { background: var(--personal); }
-
         .task-title {
             font-size: 15px;
             font-weight: bold;
             margin: 2px 0 4px 0;
         }
-
         .task-time {
             font-size: 12px;
             color: var(--text-muted);
         }
-
         .task-contact {
             font-size: 12px;
             color: #9d174d;
@@ -392,12 +350,10 @@
             border-radius: 5px;
             text-decoration: none;
         }
-
         .task-actions {
             display: flex;
             gap: 6px;
         }
-
         .action-btn {
             border: none;
             padding: 7px 10px;
@@ -406,10 +362,8 @@
             font-size: 13px;
             font-weight: bold;
         }
-
         .done-btn { background: #d1fae5; color: #065f46; }
         .del-btn { background: #fee2e2; color: #991b1b; }
-
         .empty-state {
             background: var(--bottom-pink);
             backdrop-filter: blur(8px);
@@ -426,7 +380,6 @@
             justify-content: center;
             box-shadow: 0 3px 12px rgba(0,0,0,0.22);
         }
-
         .alarm-modal {
             display: none;
             position: fixed;
@@ -441,7 +394,6 @@
             padding: 15px;
             box-sizing: border-box;
         }
-
         .alarm-box {
             background: var(--bottom-pink);
             padding: 20px;
@@ -453,25 +405,21 @@
             box-shadow: 0 10px 25px rgba(0,0,0,0.4);
             animation: shake 0.5s infinite alternate;
         }
-
         @keyframes shake {
             from { transform: translateY(-2px); }
             to { transform: translateY(2px); }
         }
-
         .alarm-box h3 {
             margin: 0 0 10px 0;
             color: #db2777;
             font-size: 20px;
         }
-
         .alarm-box p {
             font-size: 17px;
             font-weight: bold;
             margin: 10px 0 10px 0;
             color: #111827;
         }
-
         .alarm-contact {
             font-size: 15px;
             color: #9d174d;
@@ -479,7 +427,6 @@
             margin-bottom: 15px;
             display: block;
         }
-
         .alarm-close-btn {
             background: #dc2626;
             color: white;
@@ -519,7 +466,7 @@
         <div class="task-input-group">
             <input type="text" id="taskTitle" placeholder="কী কাজ করতে হবে লিখুন...">
         </div>
-        
+
         <div class="datetime-row">
             <select id="taskCategory">
                 <option value="official">📁 অফিসিয়াল</option>
@@ -589,6 +536,46 @@
     let tasksRef = null;
     let realtimeEnabled = false;
 
+    function toNativeId(id) {
+        return Math.abs(Math.floor(Number(id)) % 2000000000) || 1;
+    }
+
+    function getTaskTriggerMillis(task) {
+        if (!task || !task.date || !task.time) return 0;
+        const d = task.date.split('-').map(Number);
+        const t = task.time.split(':').map(Number);
+        if (d.length < 3 || t.length < 2 || d.some(isNaN) || t.some(isNaN)) return 0;
+        return new Date(d[0], d[1] - 1, d[2], t[0], t[1], 0, 0).getTime();
+    }
+
+    function scheduleNativeAlarm(task) {
+        if (!window.AndroidBridge || !window.AndroidBridge.scheduleReminder) return;
+        const nativeId = toNativeId(task.id);
+        const triggerAt = getTaskTriggerMillis(task);
+        if (!task.completed && !task.notified && triggerAt > Date.now() - 5000) {
+            const contactText = task.contact ? ` (কল: ${task.contact})` : '';
+            window.AndroidBridge.scheduleReminder(
+                nativeId,
+                "⏰ পিএস ফিমেল রিমাইন্ডার!",
+                `স্যার, আপনার নির্ধারিত কাজ রয়েছে: ${task.title}${contactText}`,
+                triggerAt
+            );
+        } else if (task.completed) {
+            cancelNativeAlarm(task.id);
+        }
+    }
+
+    function cancelNativeAlarm(id) {
+        if (window.AndroidBridge && window.AndroidBridge.cancelReminder) {
+            window.AndroidBridge.cancelReminder(toNativeId(id));
+        }
+    }
+
+    function syncNativeAlarms(taskList) {
+        if (!window.AndroidBridge || !Array.isArray(taskList)) return;
+        taskList.forEach(task => scheduleNativeAlarm(task));
+    }
+
     function toBanglaDigits(numStr) {
         const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
         return String(numStr).replace(/\d/g, d => bnDigits[parseInt(d, 10)]);
@@ -600,14 +587,12 @@
             'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'
         ];
         const monthDays = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30, 30];
-
         const gYear = dateObj.getFullYear();
         const isLeap = (gYear % 4 === 0 && gYear % 100 !== 0) || (gYear % 400 === 0);
         if (isLeap) monthDays[10] = 31;
 
         const currentMid = new Date(gYear, dateObj.getMonth(), dateObj.getDate());
         const bYearStart = new Date(gYear, 3, 14);
-
         let bYear;
         let diffDays;
 
@@ -625,7 +610,6 @@
             diffDays -= monthDays[monthIndex];
             monthIndex++;
         }
-
         const bDay = diffDays + 1;
         return `${toBanglaDigits(bDay)} ${bnMonths[monthIndex]}, ${toBanglaDigits(bYear)} বঙ্গাব্দ`;
     }
@@ -656,17 +640,20 @@
                 }
                 localStorage.setItem('ps_tasks', JSON.stringify(tasks));
                 renderTasks();
+                syncNativeAlarms(tasks);
             }, (error) => {
                 console.error('Realtime read error:', error);
                 updateSyncStatus('রিয়েল-টাইম সংযোগ ত্রুটি');
                 tasks = JSON.parse(localStorage.getItem('ps_tasks')) || [];
                 renderTasks();
+                syncNativeAlarms(tasks);
             });
         } catch (err) {
             console.error('Firebase init error:', err);
             updateSyncStatus('লোকাল ব্যাকআপ');
             tasks = JSON.parse(localStorage.getItem('ps_tasks')) || [];
             renderTasks();
+            syncNativeAlarms(tasks);
         }
     }
 
@@ -675,7 +662,6 @@
         const voices = window.speechSynthesis.getVoices();
         if (!voices || voices.length === 0) return;
 
-        // ১. প্রথমে বাংলা ভয়েস (bn-BD, bn-IN, bn, bangla, bengali) খুঁজবে
         const banglaVoices = voices.filter(v => {
             const lang = (v.lang || '').toLowerCase();
             const name = (v.name || '').toLowerCase();
@@ -691,7 +677,6 @@
             return;
         }
 
-        // ২. বাংলা ভয়েস না থাকলে অন্য যেকোনো ফিমেল ভয়েস (হিন্দি/মারাঠি/গুজরাটি নির্দিষ্ট নাম এড়িয়ে)
         const nonIndicNames = ['heera', 'kavya', 'kalpana', 'aditi', 'lekha', 'nandita', 'rishi', 'prabhat', 'hemant'];
         selectedBanglaVoice =
             voices.find(v => {
@@ -718,7 +703,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         loadBanglaVoice();
-        
+
         const syncEl = document.getElementById('syncStatus');
         if (syncEl && GOOGLE_SHEET_URL) {
             syncEl.href = GOOGLE_SHEET_URL;
@@ -728,7 +713,7 @@
         const yyyy = now.getFullYear();
         const mm = String(now.getMonth() + 1).padStart(2, '0');
         const dd = String(now.getDate()).padStart(2, '0');
-        
+
         const dateInput = document.getElementById('taskDate');
         if (dateInput) dateInput.value = `${yyyy}-${mm}-${dd}`;
 
@@ -743,10 +728,11 @@
         const timeStr = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         const bnFullDateStr = now.toLocaleDateString('bn-BD', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
         const banDateStr = getBanglaDateString(now);
-        
+
         const clockEl = document.getElementById('liveClock');
         const engDateEl = document.getElementById('todayDateText');
         const banDateEl = document.getElementById('banglaDateText');
+
         if (clockEl) clockEl.innerText = timeStr;
         if (engDateEl) engDateEl.innerText = bnFullDateStr;
         if (banDateEl) banDateEl.innerText = banDateStr;
@@ -786,6 +772,8 @@
         if (timeEl) timeEl.value = '';
         if (contactEl) contactEl.value = '';
 
+        scheduleNativeAlarm(newTask);
+
         if (realtimeEnabled && db) {
             await set(ref(db, `ps_tasks/${newTask.id}`), newTask);
         } else {
@@ -800,6 +788,12 @@
         if (!target) return;
         const nextCompleted = !target.completed;
 
+        if (nextCompleted) {
+            cancelNativeAlarm(id);
+        } else {
+            scheduleNativeAlarm({ ...target, completed: false, notified: false });
+        }
+
         if (realtimeEnabled && db) {
             await update(ref(db, `ps_tasks/${id}`), { completed: nextCompleted });
         } else {
@@ -811,6 +805,7 @@
 
     async function deleteTask(id) {
         if (confirm("আপনি কি নিশ্চিত এই কাজটি রিয়েল-টাইম ডাটাবেইজ ও তালিকা থেকে মুছতে চান?")) {
+            cancelNativeAlarm(id);
             if (realtimeEnabled && db) {
                 await remove(ref(db, `ps_tasks/${id}`));
             } else {
@@ -835,7 +830,7 @@
 
         const now = new Date();
         const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-        
+
         const todayTasks = tasks.filter(t => t.date === todayStr && !t.completed);
         const pendingTasks = tasks.filter(t => !t.completed);
         const completedTasks = tasks.filter(t => t.completed);
@@ -918,18 +913,23 @@
             contactEl.innerText = task.contact ? `📞 Contact No: ${task.contact}` : '';
         }
         document.getElementById('alarmModal').style.display = 'flex';
-        
-        playRingtonePattern();
-        speakTaskTitle(task.title);
 
-        if (alarmInterval) clearInterval(alarmInterval);
-        alarmInterval = setInterval(() => {
+        if (!window.AndroidBridge) {
             playRingtonePattern();
             speakTaskTitle(task.title);
-        }, 6000);
+
+            if (alarmInterval) clearInterval(alarmInterval);
+            alarmInterval = setInterval(() => {
+                playRingtonePattern();
+                speakTaskTitle(task.title);
+            }, 6000);
+        }
     }
 
     function dismissAlarm() {
+        if (window.AndroidBridge && window.AndroidBridge.stopAlarm) {
+            window.AndroidBridge.stopAlarm();
+        }
         document.getElementById('alarmModal').style.display = 'none';
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         if (alarmInterval) {
@@ -942,16 +942,16 @@
         if ('speechSynthesis' in window) {
             window.speechSynthesis.cancel();
             loadBanglaVoice();
-            
+
             const utterance = new SpeechSynthesisUtterance("স্যার, আপনার নির্ধারিত কাজ রয়েছে: " + text);
             utterance.lang = selectedBanglaVoice && selectedBanglaVoice.lang ? selectedBanglaVoice.lang : 'bn-BD';
             utterance.rate = 0.95;
             utterance.pitch = 1.2;
-            
+
             if (selectedBanglaVoice) {
                 utterance.voice = selectedBanglaVoice;
             }
-            
+
             window.speechSynthesis.speak(utterance);
         }
     }
@@ -981,6 +981,7 @@
         }
     }
 
+    window.unlockAudio = unlockAudio;
     window.addTask = addTask;
     window.toggleComplete = toggleComplete;
     window.deleteTask = deleteTask;
